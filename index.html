@@ -6,513 +6,360 @@
     <title>Sistema de Sondagem – Material Horizonte</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg: #eef1f5;
-            --surface: #ffffff;
-            --surface-alt: #f4f6fa;
-            --primary: #0b1d3a;
-            --primary-light: #163a6e;
-            --accent: #c9963b;
-            --accent-light: #f0dfa8;
-            --green: #1a7a3a;
-            --green-bg: #e2f5e8;
-            --yellow: #9a7b1a;
-            --yellow-bg: #fef8e0;
-            --red: #a12a2a;
-            --red-bg: #fbe4e4;
-            --text: #1c2534;
-            --text-muted: #6b7789;
-            --border: #d0d7e2;
-            --radius: 10px;
-            --shadow: 0 4px 24px rgba(11,29,58,.08);
-            --bncc-bg: #f0edff;
-            --bncc-border: #c5bef5;
-            --bncc-text: #3a2f8a;
-        }
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Lora', Georgia, serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #0a2f6c 0%, #041a3a 100%);
             min-height: 100vh;
+            padding: 20px;
+            color: #1e293b;
         }
-        .top-bar {
-            background: var(--primary);
-            padding: 18px 30px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .top-bar svg { flex-shrink: 0; }
-        .top-bar h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: -0.02em;
-        }
-        .top-bar span {
-            font-size: 13px;
-            color: var(--accent-light);
-            font-style: italic;
-        }
-        .wrapper {
-            max-width: 1320px;
+        .main-container {
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 24px 20px 60px;
+            background: #0f1a24;
+            border-radius: 48px;
+            padding: 20px;
+            box-shadow: 0 30px 35px rgba(0,0,0,0.5), inset 0 1px 4px rgba(255,255,200,0.1);
+            border: 1px solid #d32f2f;
         }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 24px;
-        }
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: var(--shadow);
-        }
-        .card h2 {
-            font-family: 'Syne', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .card h2 .icon {
-            width: 28px; height: 28px;
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            background: var(--primary);
-            color: #fff;
-            flex-shrink: 0;
-        }
-        .section-label {
-            font-family: 'Syne', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary-light);
-            margin: 20px 0 10px;
-            padding-bottom: 4px;
-            border-bottom: 2px solid var(--accent);
-            display: inline-block;
-        }
-        .form-group { margin-bottom: 12px; }
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 3px;
-        }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-family: 'Lora', serif;
-            font-size: 14px;
-            color: var(--text);
-            background: #fff;
-            transition: border-color .2s, box-shadow .2s;
-        }
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(11,29,58,.1);
-            outline: none;
-        }
-        .form-group textarea { resize: vertical; }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            gap: 10px;
-        }
-        .cena-desc {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-top: 2px;
-            min-height: 16px;
-            line-height: 1.3;
-        }
-        .info-box {
-            background: var(--yellow-bg);
-            border-left: 4px solid var(--accent);
-            padding: 10px 14px;
-            border-radius: 0 var(--radius) var(--radius) 0;
-            font-size: 13px;
-            line-height: 1.55;
-            margin-bottom: 14px;
-        }
-        .info-box strong { color: var(--primary); }
-        .nivel-legenda {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 5px;
-            margin-top: 8px;
-        }
-        .nivel-legenda div {
-            font-size: 11px;
-            padding: 3px 6px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: 600;
-        }
-        .nl-v { background: var(--green-bg); color: var(--green); }
-        .nl-a { background: var(--yellow-bg); color: var(--yellow); }
-        .nl-r { background: var(--red-bg); color: var(--red); }
-        .btn-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-        .btn {
-            font-family: 'Syne', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            border: none;
-            border-radius: var(--radius);
-            padding: 10px 20px;
-            cursor: pointer;
-            transition: background .2s, transform .1s;
-        }
-        .btn:active { transform: scale(.97); }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: var(--primary-light); }
-        .btn-accent { background: var(--accent); color: #fff; }
-        .btn-accent:hover { background: #b0842f; }
-        .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
-        .btn-ghost:hover { background: #e6eaf0; }
-        .btn-danger { background: var(--red); color: #fff; }
-        .btn-danger:hover { background: #841e1e; }
-        .btn-sm { font-size: 12px; padding: 5px 12px; }
-        .aluno-item {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border);
+
+        /* ═══ HEADER ═══ */
+        .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            transition: background .15s;
+            background: rgba(10, 47, 108, 0.85);
+            backdrop-filter: blur(4px);
+            padding: 12px 24px;
+            border-radius: 60px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
         }
-        .aluno-item:hover { background: var(--surface-alt); }
-        .aluno-item:last-child { border-bottom: none; }
-        .aluno-nome { font-weight: 700; color: var(--primary); }
-        .aluno-info { color: var(--text-muted); font-size: 12px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .logo-area img {
+            height: 55px; width: auto; border-radius: 12px;
+            background: white; padding: 4px; object-fit: contain;
+        }
+        .logo-text { font-size: 1rem; font-weight: 600; color: #ffec9e; line-height: 1.3; }
+        .logo-text small { display: block; font-weight: 400; font-size: 0.75rem; color: rgba(255,236,158,0.6); }
+        .title-badge {
+            background: #d32f2f; color: white; padding: 6px 18px;
+            border-radius: 3rem; font-weight: bold; letter-spacing: 1px; font-size: 0.85rem;
+        }
+
+        /* ═══ APP GRID ═══ */
+        .app {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 20px;
+            padding: 0 8px 8px;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 1px solid #e0e4e9;
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            background: linear-gradient(135deg, #0a2f6c, #1a4a7a);
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 16px;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .hero-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .hero h2 { font-size: 1.3rem; font-weight: 800; color: #ffec9e; line-height: 1.2; }
+        .hero .hero-sub { font-size: 0.78rem; opacity: 0.7; font-weight: 400; color: #ffec9e; }
+        .hero-stat {
+            text-align: center; padding: 8px 16px;
+            background: rgba(255,255,255,0.1); border-radius: 60px;
+        }
+        .hero-stat strong { font-size: 1.3rem; display: block; color: #4ade80; }
+        .hero-stat span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+
+        /* ═══ FORM ═══ */
+        .section-label {
+            font-size: 0.7rem; font-weight: 700; color: #d32f2f;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            margin: 18px 0 8px; padding-bottom: 4px;
+            border-bottom: 2px solid #ffec9e; display: inline-block;
+        }
+        .form-group { margin-bottom: 10px; }
+        .form-group label {
+            display: block; font-size: 0.72rem; font-weight: 600;
+            color: #64748b; margin-bottom: 3px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 8px 12px;
+            border: 1.5px solid #e2e8f0; border-radius: 12px;
+            font-family: 'Inter', sans-serif; font-size: 0.82rem;
+            color: #1e293b; background: #f8fafc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #d32f2f; box-shadow: 0 0 0 3px rgba(211,47,47,0.12); outline: none;
+        }
+        .form-group textarea { resize: vertical; }
+        .form-row {
+            display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px;
+        }
+        .cena-desc {
+            font-size: 0.68rem; color: #94a3b8; font-style: italic;
+            margin-top: 2px; min-height: 16px; line-height: 1.3;
+        }
+        .info-box {
+            background: rgba(255,236,158,0.15); border-left: 3px solid #ffec9e;
+            padding: 10px 14px; border-radius: 0 12px 12px 0;
+            font-size: 0.75rem; line-height: 1.5; margin-bottom: 14px; color: #94a3b8;
+        }
+        .info-box strong { color: #ffec9e; }
+        .nivel-legenda { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 8px; }
+        .nivel-legenda div { font-size: 0.62rem; padding: 3px 6px; border-radius: 60px; text-align: center; font-weight: 600; }
+        .nl-v { background: rgba(74,222,128,0.2); color: #4ade80; }
+        .nl-a { background: rgba(255,236,158,0.2); color: #ffec9e; }
+        .nl-r { background: rgba(248,113,113,0.2); color: #f87171; }
+
+        /* ═══ BUTTONS ═══ */
+        .btn-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn {
+            font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 600;
+            border: none; border-radius: 60px; padding: 10px 22px;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary { background: #d32f2f; color: #fff; }
+        .btn-primary:hover { background: #b71c1c; }
+        .btn-accent { background: #0a2f6c; color: #ffec9e; }
+        .btn-accent:hover { background: #082452; }
+        .btn-ghost {
+            background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
+        }
+        .btn-ghost:hover { background: #e2e8f0; }
+        .btn-danger { background: #991b1b; color: #fff; }
+        .btn-danger:hover { background: #7f1d1d; }
+        .btn-sm { font-size: 0.72rem; padding: 6px 14px; }
+
+        /* ═══ LISTA ═══ */
+        .panel-label {
+            font-size: 0.65rem; font-weight: 700; color: #d32f2f;
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;
+        }
+        .event-list {
+            display: flex; flex-direction: column; gap: 4px;
+            max-height: 340px; overflow-y: auto;
+            scrollbar-width: thin; scrollbar-color: #e2e8f0 transparent;
+        }
+        .event-list::-webkit-scrollbar { width: 4px; }
+        .event-list::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 2px; }
+        .aluno-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 12px; border-radius: 16px; background: #f8fafc;
+            border-left: 4px solid #94a3b8; gap: 8px; transition: background 0.15s;
+        }
+        .aluno-item:hover { background: #eef2ff; }
+        .aluno-nome { font-weight: 700; font-size: 0.82rem; color: #1e293b; }
+        .aluno-info { color: #94a3b8; font-size: 0.7rem; margin-top: 2px; }
         .aluno-actions { display: flex; gap: 4px; flex-shrink: 0; }
         .badge {
-            display: inline-block;
-            padding: 1px 10px;
-            border-radius: 20px;
-            font-family: 'Syne', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            vertical-align: middle;
+            display: inline-block; padding: 1px 10px; border-radius: 60px;
+            font-size: 0.62rem; font-weight: 700; vertical-align: middle;
         }
-        .badge-v { background: var(--green); color: #fff; }
-        .badge-a { background: var(--yellow); color: #fff; }
-        .badge-r { background: var(--red); color: #fff; }
+        .badge-v { background: #16a34a; color: #fff; }
+        .badge-a { background: #ca8a04; color: #fff; }
+        .badge-r { background: #dc2626; color: #fff; }
+        .vazio-msg { text-align: center; padding: 24px 16px; color: #94a3b8; font-style: italic; font-size: 0.82rem; }
+        .vazio-msg small { display: block; font-style: normal; font-size: 0.68rem; margin-top: 4px; color: #cbd5e1; }
+
+        /* ═══ EXPORT ═══ */
         .export-area {
-            margin-top: 16px;
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px;
+            margin-top: 14px; background: #f8fafc; border: 1px solid #e2e8f0;
+            border-radius: 16px; padding: 14px;
         }
-        .export-area h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--primary);
-        }
+        .export-area h3 { font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; color: #0a2f6c; }
         .export-area textarea {
-            width: 100%;
-            height: 70px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 8px;
-            font-family: monospace;
-            font-size: 12px;
-            resize: vertical;
+            width: 100%; height: 60px; border: 1px solid #e2e8f0;
+            border-radius: 10px; padding: 8px; font-family: monospace;
+            font-size: 0.72rem; resize: vertical; background: white;
         }
-        .relatorio-wrap { margin-top: 28px; }
+
+        /* ═══ SIDEBAR ═══ */
+        .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+        /* ═══ RELATÓRIO ═══ */
+        .relatorio-wrap { margin-top: 24px; padding: 0 8px 8px; }
         .relatorio {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: var(--shadow);
+            background: white; border-radius: 32px; padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2); border: 1px solid #e0e4e9;
         }
         .relatorio-header {
-            font-family: 'Syne', sans-serif;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--primary);
-            border-bottom: 3px solid var(--accent);
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            font-size: 1.3rem; font-weight: 800; color: #0a2f6c;
+            border-bottom: 3px solid #d32f2f; padding-bottom: 10px; margin-bottom: 18px;
         }
         .dados-chip {
-            background: var(--surface-alt);
-            padding: 14px 18px;
-            border-radius: var(--radius);
-            margin-bottom: 16px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 24px;
-            font-size: 13.5px;
+            background: #f8fafc; padding: 14px 18px; border-radius: 16px;
+            margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px;
+            font-size: 0.8rem; border: 1px solid #e2e8f0;
         }
-        .dados-chip strong { color: var(--primary); }
+        .dados-chip strong { color: #0a2f6c; }
         .pos-box {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px 18px;
-            margin-bottom: 18px;
+            background: linear-gradient(135deg, #0a2f6c, #1a4a7a);
+            padding: 16px 20px; border-radius: 20px; margin-bottom: 16px; color: white;
+            border: 1px solid rgba(255,255,255,0.15);
         }
-        .pos-box p { font-size: 14px; margin-bottom: 4px; }
+        .pos-box p { font-size: 0.82rem; margin-bottom: 4px; }
+        .pos-box strong { color: #ffec9e; }
         .progress-wrap { margin: 10px 0 4px; }
-        .progress-label { font-size: 13px; margin-bottom: 4px; font-weight: 600; }
-        .progress-bar {
-            height: 20px;
-            background: #e2e6ec;
-            border-radius: 10px;
-            overflow: hidden;
-        }
+        .progress-label { font-size: 0.75rem; margin-bottom: 4px; font-weight: 600; color: rgba(255,255,255,0.7); }
+        .progress-bar { height: 20px; background: rgba(255,255,255,0.15); border-radius: 60px; overflow: hidden; }
         .progress-fill {
-            height: 100%;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Syne', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            color: #fff;
-            transition: width .5s ease;
+            height: 100%; border-radius: 60px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.65rem; font-weight: 700; color: #fff;
+            transition: width 0.5s ease;
         }
-        .alert-box {
-            padding: 12px 16px;
-            border-radius: var(--radius);
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-        .alert-red { background: var(--red-bg); color: var(--red); border: 1px solid #f0b8b8; }
-        .alert-green { background: var(--green-bg); color: var(--green); border: 1px solid #b6e5c5; }
-        .alert-yellow { background: var(--yellow-bg); color: var(--yellow); border: 1px solid #e8da8a; }
-        .hab-section { margin-bottom: 18px; }
-        .hab-section h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
+        .alert-box { padding: 12px 16px; border-radius: 12px; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px; }
+        .alert-red { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .hab-section { margin-bottom: 16px; }
+        .hab-section h3 { font-size: 0.92rem; font-weight: 700; color: #0a2f6c; margin-bottom: 6px; }
         .hab-section ul { list-style: none; padding-left: 0; }
-        .hab-section ul li {
-            padding: 5px 0 5px 26px;
-            font-size: 13px;
-            line-height: 1.45;
-            position: relative;
-        }
+        .hab-section ul li { padding: 4px 0 4px 24px; font-size: 0.78rem; line-height: 1.45; position: relative; }
         .hab-section ul li::before {
-            content: '';
-            position: absolute;
-            left: 4px;
-            top: 10px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
+            content: ''; position: absolute; left: 4px; top: 9px;
+            width: 8px; height: 8px; border-radius: 50%;
         }
-        .hab-consolidado li::before { background: var(--green); }
-        .hab-aprendizagem li::before { background: var(--yellow); }
-        .hab-nao li::before { background: var(--red); }
-        .vol-grupo { margin-bottom: 10px; }
+        .hab-consolidado li::before { background: #4ade80; }
+        .hab-aprendizagem li::before { background: #facc15; }
+        .hab-nao li::before { background: #f87171; }
+        .vol-grupo { margin-bottom: 8px; }
         .vol-grupo h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary-light);
-            background: var(--surface-alt);
-            padding: 4px 10px;
-            border-radius: 6px;
-            display: inline-block;
-            margin-bottom: 4px;
+            font-size: 0.72rem; font-weight: 700; color: #0a2f6c;
+            background: #f1f5f9; padding: 4px 10px; border-radius: 60px;
+            display: inline-block; margin-bottom: 4px;
         }
-        .bncc-list {
-            margin: 2px 0 6px 30px;
-            padding: 0;
-            list-style: none;
-        }
+        .bncc-list { margin: 2px 0 6px 28px; padding: 0; list-style: none; }
         .bncc-list li {
-            font-family: 'DM Mono', monospace;
-            font-size: 11.5px;
-            color: var(--bncc-text);
-            background: var(--bncc-bg);
-            border: 1px solid var(--bncc-border);
-            border-radius: 5px;
-            padding: 2px 8px;
-            margin-bottom: 2px;
-            display: inline-block;
-            margin-right: 4px;
-            line-height: 1.5;
+            font-size: 0.68rem; color: #4338ca; background: #eef2ff;
+            border: 1px solid #c7d2fe; border-radius: 8px;
+            padding: 2px 8px; margin-bottom: 2px; display: block; line-height: 1.5;
         }
-        .bncc-list li .bncc-code {
-            font-weight: 500;
-            color: #2a1f7a;
-        }
-        .bncc-list li .bncc-desc {
-            font-family: 'Lora', serif;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-left: 4px;
-        }
-        .interp-box {
-            margin-top: 20px;
-            border-top: 1px solid var(--border);
-            padding-top: 16px;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-        .interp-box .titulo {
-            font-family: 'Syne', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-        .interp-box .nota {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 10px;
-            font-style: italic;
-        }
-        .obs-box {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px 18px;
-            margin-bottom: 16px;
-        }
-        .obs-box h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-        .obs-box p { font-size: 13.5px; line-height: 1.55; }
-        .hidden { display: none !important; }
-        .vazio-msg {
-            color: var(--text-muted);
-            font-style: italic;
-            font-size: 13px;
-            padding: 4px 0;
-        }
-        .print-footer {
-            margin-top: 30px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            font-size: 11px;
-            color: var(--text-muted);
-            text-align: center;
-        }
+        .bncc-list li .bc { font-weight: 700; color: #3730a3; }
+        .bncc-list li .bd { font-size: 0.65rem; color: #64748b; margin-left: 4px; }
+        .interp-box { margin-top: 18px; border-top: 1px solid #e2e8f0; padding-top: 14px; font-size: 0.82rem; line-height: 1.65; }
+        .interp-box .titulo { font-weight: 700; font-size: 0.88rem; color: #0a2f6c; margin-bottom: 6px; }
+        .interp-box .nota { font-size: 0.7rem; color: #94a3b8; margin-top: 10px; font-style: italic; }
+        .obs-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px 18px; margin-bottom: 14px; }
+        .obs-box h4 { font-size: 0.82rem; font-weight: 700; color: #0a2f6c; margin-bottom: 4px; }
+        .obs-box p { font-size: 0.78rem; line-height: 1.55; }
         .bncc-resumo {
-            background: var(--bncc-bg);
-            border: 1px solid var(--bncc-border);
-            border-radius: var(--radius);
-            padding: 12px 16px;
-            margin-bottom: 18px;
+            background: #eef2ff; border: 1px solid #c7d2fe;
+            border-radius: 16px; padding: 12px 16px; margin-bottom: 16px;
         }
-        .bncc-resumo h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--bncc-text);
-            margin-bottom: 6px;
-        }
+        .bncc-resumo h4 { font-size: 0.82rem; font-weight: 700; color: #4338ca; margin-bottom: 6px; }
         .bncc-resumo .bncc-stat {
-            display: inline-block;
-            font-family: 'DM Mono', monospace;
-            font-size: 12px;
-            background: #fff;
-            border: 1px solid var(--bncc-border);
-            border-radius: 6px;
-            padding: 3px 10px;
+            display: inline-block; font-size: 0.72rem; background: #fff;
+            border: 1px solid #c7d2fe; border-radius: 8px; padding: 3px 10px;
             margin: 2px 4px 2px 0;
         }
-        @media (max-width: 900px) {
-            .grid-2 { grid-template-columns: 1fr; }
-            .form-row { grid-template-columns: 1fr 1fr; }
-            .top-bar h1 { font-size: 18px; }
+        .hidden { display: none !important; }
+        .print-footer {
+            margin-top: 24px; padding-top: 12px; border-top: 1px solid #e2e8f0;
+            font-size: 0.68rem; color: #94a3b8; text-align: center;
         }
+
+        /* ═══ FOOTER ═══ */
+        .page-footer {
+            text-align: center; font-size: 0.68rem;
+            color: rgba(255,236,158,0.35); margin-top: 20px;
+            padding: 0 8px; font-weight: 400;
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media (max-width: 960px) {
+            .app { grid-template-columns: 1fr; }
+            .main-container { border-radius: 28px; padding: 14px; }
+            .header { border-radius: 32px; }
+            .relatorio-wrap { padding: 0; }
+        }
+        @media (max-width: 500px) {
+            body { padding: 10px; }
+            .main-container { border-radius: 20px; padding: 10px; }
+            .header { border-radius: 24px; padding: 10px 16px; }
+            .logo-area img { height: 40px; }
+            .card { border-radius: 20px; padding: 1rem; }
+            .hero { border-radius: 20px; padding: 1rem; }
+            .hero h2 { font-size: 1.05rem; }
+            .form-row { grid-template-columns: 1fr 1fr; }
+            .relatorio { border-radius: 20px; padding: 1.2rem; }
+        }
+
+        /* ═══ PRINT ═══ */
         @media print {
-            body { background: #fff; }
-            .top-bar { background: #fff; border-bottom: 3px solid var(--primary); }
-            .top-bar h1 { color: var(--primary); }
-            .top-bar span { color: var(--text-muted); }
+            body { background: white !important; padding: 0; }
+            .main-container { background: white; box-shadow: none; border: none; border-radius: 0; padding: 0; }
+            .header { background: #0a2f6c; border-radius: 0; }
+            .app { grid-template-columns: 1fr; }
             .no-print { display: none !important; }
-            .relatorio-wrap { margin-top: 0; }
-            .relatorio { box-shadow: none; border: none; padding: 0; }
-            .card { box-shadow: none; }
-            .wrapper { padding: 0; }
+            .relatorio-wrap { margin-top: 0; padding: 0; }
+            .relatorio { box-shadow: none; border: none; padding: 10px; border-radius: 0; }
+            .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; border-radius: 16px; }
         }
     </style>
 </head>
 <body>
 
-<div class="top-bar">
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect width="32" height="32" rx="8" fill="#c9963b"/>
-        <path d="M8 22V10l8 6-8 6zm8-6l8-6v12l-8-6z" fill="#fff"/>
-    </svg>
-    <div>
-        <h1>Sistema de Sondagem — Material Horizonte</h1>
-        <span>Seduc-SP · Projeto Professor Tutor · Anos Finais</span>
-    </div>
-</div>
+<div class="main-container">
 
-<div class="wrapper">
-    <div class="grid-2 no-print">
-        <!-- FORMULÁRIO -->
+    <!-- CABEÇALHO -->
+    <div class="header">
+        <div class="logo-area">
+            <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="Logo Seduc SP">
+            <div class="logo-text">
+                Sistema de Sondagem — Material Horizonte
+                <small>PROFESSOR TUTOR · ANOS FINAIS · SEDUC-SP</small>
+            </div>
+        </div>
+        <div class="title-badge">SONDAGEM 2025</div>
+    </div>
+
+    <!-- APP -->
+    <div class="app no-print">
+
+        <!-- COLUNA ESQUERDA: FORMULÁRIO -->
         <div class="card">
-            <h2><span class="icon">1</span> Dados do Estudante</h2>
+            <!-- HERO -->
+            <div class="hero">
+                <div class="hero-row">
+                    <div>
+                        <h2>Sondagem do Estudante</h2>
+                        <div class="hero-sub">Registre a posição inicial e atual no percurso do Material Horizonte</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO -->
             <div class="form-group">
-                <label for="nome">Nome do Estudante</label>
+                <label>Nome do Estudante</label>
                 <input type="text" id="nome" placeholder="Ex.: Ana Clara Santos">
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div class="form-group">
-                    <label for="turma">Turma</label>
-                    <input type="text" id="turma" placeholder="Ex.: 6º B">
-                </div>
-                <div class="form-group">
-                    <label for="data">Data da Sondagem</label>
-                    <input type="date" id="data">
-                </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                <div class="form-group"><label>Turma</label><input type="text" id="turma" placeholder="Ex.: 6º B"></div>
+                <div class="form-group"><label>Data da Sondagem</label><input type="date" id="data"></div>
             </div>
             <div class="form-group">
-                <label for="disciplina">Disciplina</label>
-                <select id="disciplina">
-                    <option value="LP">Língua Portuguesa</option>
-                    <option value="MT">Matemática</option>
-                </select>
+                <label>Disciplina</label>
+                <select id="disciplina"><option value="LP">Língua Portuguesa</option><option value="MT">Matemática</option></select>
             </div>
+
             <div class="info-box">
-                <strong>Regra fundamental:</strong> O percurso segue a ordem crescente dos Módulos (M1 → M2 → M3 → M4) e, dentro de cada Módulo, a sequência das Cenas. Não é permitido pular cenas ou módulos.
+                <strong>Regra fundamental:</strong> O percurso segue a ordem crescente dos Módulos (M1 → M2 → M3 → M4) e, dentro de cada Módulo, a sequência das Cenas.
                 <div class="nivel-legenda">
                     <div class="nl-v">🟢 Verde: Consolidou</div>
                     <div class="nl-a">🟡 Amarelo: Em progresso</div>
@@ -520,51 +367,27 @@
                 </div>
             </div>
 
-            <div class="section-label">📍 Posição Inicial (Início do Período)</div>
+            <div class="section-label">📍 Posição Inicial</div>
             <div class="form-row">
-                <div class="form-group">
-                    <label for="vol_ini">Volume</label>
-                    <select id="vol_ini"><option value="Aquisição">Aquisição</option><option value="Consolidação">Consolidação</option></select>
-                </div>
-                <div class="form-group">
-                    <label for="mod_ini">Módulo</label>
-                    <select id="mod_ini"><option value="1">M1</option><option value="2">M2</option><option value="3">M3</option><option value="4">M4</option></select>
-                </div>
-                <div class="form-group">
-                    <label for="cena_ini">Cena</label>
-                    <select id="cena_ini"><option value="1">C1</option></select>
-                </div>
-                <div class="form-group">
-                    <label for="nivel_ini">Nível</label>
-                    <select id="nivel_ini"><option value="Vermelho">🔴 Vermelho</option><option value="Amarelo">🟡 Amarelo</option><option value="Verde">🟢 Verde</option></select>
-                </div>
+                <div class="form-group"><label>Volume</label><select id="vol_ini"><option value="Aquisição">Aquisição</option><option value="Consolidação">Consolidação</option></select></div>
+                <div class="form-group"><label>Módulo</label><select id="mod_ini"><option value="1">M1</option><option value="2">M2</option><option value="3">M3</option><option value="4">M4</option></select></div>
+                <div class="form-group"><label>Cena</label><select id="cena_ini"></select></div>
+                <div class="form-group"><label>Nível</label><select id="nivel_ini"><option value="Vermelho">🔴 Vermelho</option><option value="Amarelo">🟡 Amarelo</option><option value="Verde">🟢 Verde</option></select></div>
             </div>
             <div id="cena_info_ini" class="cena-desc"></div>
 
-            <div class="section-label">📍 Posição Atual (Após Intervenção)</div>
+            <div class="section-label">📍 Posição Atual</div>
             <div class="form-row">
-                <div class="form-group">
-                    <label for="vol_atual">Volume</label>
-                    <select id="vol_atual"><option value="Aquisição">Aquisição</option><option value="Consolidação">Consolidação</option></select>
-                </div>
-                <div class="form-group">
-                    <label for="mod_atual">Módulo</label>
-                    <select id="mod_atual"><option value="1">M1</option><option value="2">M2</option><option value="3">M3</option><option value="4">M4</option></select>
-                </div>
-                <div class="form-group">
-                    <label for="cena_atual">Cena</label>
-                    <select id="cena_atual"><option value="1">C1</option></select>
-                </div>
-                <div class="form-group">
-                    <label for="nivel_atual">Nível</label>
-                    <select id="nivel_atual"><option value="Vermelho">🔴 Vermelho</option><option value="Amarelo">🟡 Amarelo</option><option value="Verde">🟢 Verde</option></select>
-                </div>
+                <div class="form-group"><label>Volume</label><select id="vol_atual"><option value="Aquisição">Aquisição</option><option value="Consolidação">Consolidação</option></select></div>
+                <div class="form-group"><label>Módulo</label><select id="mod_atual"><option value="1">M1</option><option value="2">M2</option><option value="3">M3</option><option value="4">M4</option></select></div>
+                <div class="form-group"><label>Cena</label><select id="cena_atual"></select></div>
+                <div class="form-group"><label>Nível</label><select id="nivel_atual"><option value="Vermelho">🔴 Vermelho</option><option value="Amarelo">🟡 Amarelo</option><option value="Verde">🟢 Verde</option></select></div>
             </div>
             <div id="cena_info_atual" class="cena-desc"></div>
 
-            <div class="form-group" style="margin-top:14px;">
-                <label for="obs">Observações (opcional)</label>
-                <textarea id="obs" rows="3" placeholder="Pontos fortes, dificuldades específicas, estratégias utilizadas..."></textarea>
+            <div class="form-group" style="margin-top:12px">
+                <label>Observações (opcional)</label>
+                <textarea id="obs" rows="3" placeholder="Pontos fortes, dificuldades, estratégias utilizadas..."></textarea>
             </div>
             <div class="btn-row">
                 <button class="btn btn-primary" onclick="gerarRelatorio()">📄 Gerar Relatório</button>
@@ -573,20 +396,20 @@
             </div>
         </div>
 
-        <!-- LISTA -->
-        <div>
+        <!-- COLUNA DIREITA: SIDEBAR -->
+        <div class="sidebar">
             <div class="card">
-                <h2><span class="icon">2</span> Estudantes Salvos</h2>
-                <div id="listaEstudantes"><p class="vazio-msg">Nenhum estudante salvo ainda.</p></div>
+                <div class="panel-label">📂 Estudantes Salvos</div>
+                <div class="event-list" id="listaEstudantes"></div>
             </div>
-            <div class="card" style="margin-top:16px;">
+            <div class="card">
                 <div class="export-area">
-                    <h3>📤 Exportar / 📥 Importar Dados</h3>
-                    <textarea id="jsonArea" placeholder="Cole o JSON aqui para importar ou clique em Exportar para gerar."></textarea>
-                    <div class="btn-row" style="margin-top:8px;">
+                    <h3>📤 Exportar / 📥 Importar</h3>
+                    <textarea id="jsonArea" placeholder="Cole o JSON aqui ou clique em Exportar."></textarea>
+                    <div class="btn-row" style="margin-top:8px">
                         <button class="btn btn-ghost btn-sm" onclick="exportarJSON()">📤 Exportar</button>
                         <button class="btn btn-ghost btn-sm" onclick="importarJSON()">📥 Importar</button>
-                        <button class="btn btn-danger btn-sm" onclick="limparTodos()">🗑️ Limpar Todos</button>
+                        <button class="btn btn-danger btn-sm" onclick="limparTodos()">🗑️ Limpar</button>
                     </div>
                 </div>
             </div>
@@ -595,139 +418,490 @@
 
     <!-- RELATÓRIO -->
     <div id="relatorioWrap" class="relatorio-wrap hidden">
-        <div class="relatorio" id="relatorioBox">
+        <div class="relatorio">
             <div class="relatorio-header">📋 Relatório de Sondagem — Material Horizonte</div>
             <div id="relatorioConteudo"></div>
-            <div class="print-footer">Gerado pelo Sistema de Sondagem – Material Horizonte · Seduc-SP · <span id="printDate"></span></div>
+            <div class="print-footer">Sistema de Sondagem – Material Horizonte · Seduc-SP · <span id="printDate"></span></div>
         </div>
-        <div class="btn-row no-print" style="margin-top:12px;">
-            <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir Relatório</button>
+        <div class="btn-row no-print" style="margin-top:12px;justify-content:center">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir</button>
         </div>
     </div>
+
+    <div class="page-footer">Sistema de Sondagem — Material Horizonte · Seduc-SP · 2025</div>
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
-// MATERIAL HORIZONTE — DADOS COMPLETOS COM HABILIDADES BNCC
-// Fonte das cenas: https://pne-de-cai.github.io/tutormodulosecenas/
-// Fonte BNCC: Base Nacional Comum Curricular (MEC, 2018)
-// Nota: os códigos BNCC devem ser conferidos com o documento
-// oficial para validação final.
-// ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════
+   MATERIAL HORIZONTE — DADOS COMPLETOS COM HABILIDADES BNCC
+   Fonte: https://pne-de-cai.github.io/tutormodulosecenas/
+   BNCC: Base Nacional Comum Curricular (MEC, 2018)
+   ═══════════════════════════════════════════════════════════════ */
 
-const MH = {
-    LP: {
-        'Aquisição': {
-            1: [
-                { n:1, nome:'Sons da Língua Portuguesa', p:14, bncc:[
-                    {c:'EF01LP05', d:'Reconhecer que palavras podem ter partes sonoras iguais (rimas e aliterações)', a:1},
-                    {c:'EF01LP06', d:'Segmentar oralmente palavras em sílabas', a:1},
-                    {c:'EF12LP01', d:'Demonstrar escuta ativa em situações de comunicação oral', a:12}
-                ]}
-            ],
-            2: [
-                { n:1, nome:'Símbolos e o Alfabeto', p:26, bncc:[
-                    {c:'EF01LP02', d:'Reconhercer que textos são escritos de cima para baixo e da esquerda para a direita', a:1},
-                    {c:'EF01LP04', d:'Diferenciar letras de números e de outros sinais gráficos', a:1},
-                    {c:'EF01LP08', d:'Conhecer o alfabeto na sua forma ordenada', a:1}
-                ]},
-                { n:2, nome:'Associação dos Sons às Letras', p:37, bncc:[
-                    {c:'EF01LP03', d:'Identificar fonemas e sua representação por letras', a:1},
-                    {c:'EF01LP05', d:'Reconhecer que palavras podem ter partes sonoras iguais', a:1},
-                    {c:'EF02LP02', d:'Reconhecer a relação fonema/grafema (som/letra)', a:2}
-                ]},
-                { n:3, nome:'Sílabas – Composição e Decomposição de Palavras', p:52, bncc:[
-                    {c:'EF01LP06', d:'Segmentar oralmente palavras em sílabas', a:1},
-                    {c:'EF01LP07', d:'Reconhecer a sílaba inicial, medial e final de palavras', a:1},
-                    {c:'EF02LP01', d:'Segmentar oralmente palavras em sílabas', a:2}
-                ]},
-                { n:4, nome:'Formar Novas Palavras', p:63, bncc:[
-                    {c:'EF02LP03', d:'Construir novas palavras por meio de substituição de sílabas iniciais, mediais ou finais', a:2},
-                    {c:'EF12LP05', d:'Utilizar rimas, aliterações e jogos fonêmicos como recurso', a:12}
-                ]},
-                { n:5, nome:'Explorando Mais Sílabas', p:75, bncc:[
-                    {c:'EF02LP02', d:'Reconhecer a relação fonema/grafema', a:2},
-                    {c:'EF02LP03', d:'Ler e escrever sílabas simples, complexas e/ou com dígrafos', a:2},
-                    {c:'EF12LP08', d:'Utilizar convenções ortográficas das palavras', a:12}
-                ]},
-                { n:6, nome:'Composição de Frases a Partir de Palavras', p:84, bncc:[
-                    {c:'EF01LP09', d:'Escrever, espontaneamente ou por ditado, palavras e frases', a:1},
-                    {c:'EF01LP10', d:'Escrever palavras e frases de forma convencional', a:1},
-                    {c:'EF12LP06', d:'Produzir textos escritos sobre temas familiares', a:12}
-                ]},
-                { n:7, nome:'A Pontuação das Frases', p:92, bncc:[
-                    {c:'EF01LP09', d:'Empregar sinais de pontuação ao escrever frases', a:1},
-                    {c:'EF12LP07', d:'Utilizar sinais de pontuação em textos que produz', a:12},
-                    {c:'EF02LP05', d:'Ler textos de diferentes gêneros, com autonomia', a:2}
-                ]},
-                { n:8, nome:'Localizar Palavras em Textos', p:102, bncc:[
-                    {c:'EF12LP04', d:'Localizar informações explícitas em textos', a:12},
-                    {c:'EF02LP04', d:'Decodificar palavras e textos escritos', a:2},
-                    {c:'EF01LP12', d:'Observar e descrever escrita convencional', a:1}
-                ]}
-            ],
-            3: [
-                { n:1, nome:'Leitura de Textos com Seis Linhas com Apoio de Imagens', p:110, bncc:[
-                    {c:'EF01LP13', d:'Escutar textos lidos, demonstrando compreensão', a:1},
-                    {c:'EF01LP12', d:'Observar a escrita convencional dos textos lidos', a:1},
-                    {c:'EF12LP04', d:'Localizar informações explícitas em textos', a:12}
-                ]},
-                { n:2, nome:'Leitura de Textos com Dez Linhas com Apoio de Imagens', p:119, bncc:[
-                    {c:'EF02LP05', d:'Ler, com autonomia, textos de diferentes gêneros', a:2},
-                    {c:'EF12LP04', d:'Localizar informações explícitas em textos', a:12},
-                    {c:'EF12LP05', d:'Inferir o sentido de palavras desconhecidas', a:12}
-                ]},
-                { n:3, nome:'Leitura de Textos com Seis Linhas sem Apoio de Imagens', p:128, bncc:[
-                    {c:'EF02LP04', d:'Decodificar palavras e textos escritos', a:2},
-                    {c:'EF02LP05', d:'Ler, com autonomia, textos de diferentes gêneros', a:2},
-                    {c:'EF12LP04', d:'Localizar informações explícitas em textos', a:12}
-                ]},
-                { n:4, nome:'Leitura de Textos com Dez Linhas sem Apoio de Imagens', p:135, bncc:[
-                    {c:'EF02LP05', d:'Ler, com autonomia, textos de diferentes gêneros', a:2},
-                    {c:'EF12LP04', d:'Localizar informações explícitas em textos', a:12},
-                    {c:'EF12LP05', d:'Inferir o sentido de palavras desconhecidas com base no contexto', a:12}
-                ]}
-            ],
-            4: [
-                { n:1, nome:'Organizar Partes de Textos em Sequência Lógico-Temporal', p:144, bncc:[
-                    {c:'EF02LP08', d:'Identificar elementos que estruturam o texto narrativo (personagens, cenário, início, meio, fim)', a:2},
-                    {c:'EF12LP06', d:'Identificar elementos que estruturam os textos', a:12}
-                ]},
-                { n:2, nome:'Ditado e Reescrita de Textos Ouvidos e Lidos', p:154, bncc:[
-                    {c:'EF01LP09', d:'Escrever, espontaneamente ou por ditado, palavras e frases', a:1},
-                    {c:'EF02LP06', d:'Reescrever textos conhecidos de memória', a:2},
-                    {c:'EF12LP08', d:'Utilizar convenções ortográficas', a:12}
-                ]},
-                { n:3, nome:'Completar Histórias com Autonomia – Textos Curtos', p:164, bncc:[
-                    {c:'EF02LP07', d:'Produzir textos de autoria', a:2},
-                    {c:'EF12LP06', d:'Produzir textos escritos sobre temas familiares', a:12},
-                    {c:'EF12LP09', d:'Empregar regras de concordância verbal e nominal', a:12}
-                ]},
-                { n:4, nome:'Criar Histórias com Autonomia – Textos Curtos', p:176, bncc:[
-                    {c:'EF02LP07', d:'Produzir textos de autoria', a:2},
-                    {c:'EF12LP06', d:'Produzir textos escritos', a:12},
-                    {c:'EF35LP04', d:'Produzir textos de diferentes gêneros com autonomia', a:35}
-                ]}
-            ]
-        },
-        'Consolidação': {
-            1: [
-                { n:1, nome:'Sons da Língua Portuguesa – Revisão e Ampliação', bncc:[
-                    {c:'EF01LP05', d:'Reconhecer partes sonoras iguais em palavras (rimas/aliterações)', a:1},
-                    {c:'EF01LP06', d:'Segmentar oralmente palavras em sílabas', a:1}
-                ]},
-                { n:2, nome:'Histórias Faladas e Escutadas', bncc:[
-                    {c:'EF12LP01', d:'Demonstrar escuta ativa em situações de comunicação oral', a:12},
-                    {c:'EF12LP02', d:'Relatar experiências e acontecimentos com sequência temporal', a:12}
-                ]}
-            ],
-            2: [
-                { n:1, nome:'Criação de Palavras a Partir de Sílabas', bncc:[
-                    {c:'EF02LP03', d:'Construir novas palavras por substituição de sílabas', a:2},
-                    {c:'EF12LP05', d:'Utilizar rimas, aliterações e jogos fonêmicos', a:12}
-                ]},
-                { n:2, nome:'Discriminação Auditiva de Sons Próximos', bncc:[
-                    {c:'EF01LP05', d:'Reconhecer partes sonoras em palavras', a:1},
-                    {c:'EF01
+var MH = {
+  LP: {
+    "Aquisição": {
+      1: [{n:1,nome:"Sons da Língua Portuguesa",p:14,bncc:[{c:"EF01LP05",d:"Reconhecer partes sonoras iguais em palavras",a:1},{c:"EF01LP06",d:"Segmentar oralmente palavras em sílabas",a:1},{c:"EF12LP01",d:"Demonstrar escuta ativa em situações de comunicação oral",a:12}]}],
+      2: [
+        {n:1,nome:"Símbolos e o Alfabeto",p:26,bncc:[{c:"EF01LP02",d:"Reconhecer convenções de escrita",a:1},{c:"EF01LP04",d:"Diferenciar letras de números e outros sinais gráficos",a:1},{c:"EF01LP08",d:"Conhecer o alfabeto na sua forma ordenada",a:1}]},
+        {n:2,nome:"Associação dos Sons às Letras",p:37,bncc:[{c:"EF01LP03",d:"Identificar fonemas e sua representação por letras",a:1},{c:"EF01LP05",d:"Reconhecer partes sonoras iguais em palavras",a:1},{c:"EF02LP02",d:"Reconhecer relação fonema/grafema",a:2}]},
+        {n:3,nome:"Sílabas – Composição e Decomposição de Palavras",p:52,bncc:[{c:"EF01LP06",d:"Segmentar oralmente palavras em sílabas",a:1},{c:"EF01LP07",d:"Reconhecer sílaba inicial, medial e final",a:1},{c:"EF02LP01",d:"Segmentar oralmente palavras em sílabas",a:2}]},
+        {n:4,nome:"Formar Novas Palavras",p:63,bncc:[{c:"EF02LP03",d:"Construir novas palavras por substituição de sílabas",a:2},{c:"EF12LP05",d:"Utilizar rimas, aliterações e jogos fonêmicos",a:12}]},
+        {n:5,nome:"Explorando Mais Sílabas",p:75,bncc:[{c:"EF02LP02",d:"Reconhecer relação fonema/grafema",a:2},{c:"EF02LP03",d:"Ler e escrever sílabas simples, complexas e/ou com dígrafos",a:2},{c:"EF12LP08",d:"Utilizar convenções ortográficas",a:12}]},
+        {n:6,nome:"Composição de Frases a Partir de Palavras",p:84,bncc:[{c:"EF01LP09",d:"Escrever espontaneamente ou por ditado palavras e frases",a:1},{c:"EF01LP10",d:"Escrever palavras e frases de forma convencional",a:1},{c:"EF12LP06",d:"Produzir textos escritos sobre temas familiares",a:12}]},
+        {n:7,nome:"A Pontuação das Frases",p:92,bncc:[{c:"EF01LP09",d:"Empregar sinais de pontuação ao escrever frases",a:1},{c:"EF12LP07",d:"Utilizar sinais de pontuação nos textos que produz",a:12},{c:"EF02LP05",d:"Ler textos de diferentes gêneros com autonomia",a:2}]},
+        {n:8,nome:"Localizar Palavras em Textos",p:102,bncc:[{c:"EF12LP04",d:"Localizar informações explícitas em textos",a:12},{c:"EF02LP04",d:"Decodificar palavras e textos escritos",a:2},{c:"EF01LP12",d:"Observar escrita convencional",a:1}]}
+      ],
+      3: [
+        {n:1,nome:"Leitura de Textos com Seis Linhas com Apoio de Imagens",p:110,bncc:[{c:"EF01LP13",d:"Escutar textos lidos demonstrando compreensão",a:1},{c:"EF01LP12",d:"Observar escrita convencional dos textos lidos",a:1},{c:"EF12LP04",d:"Localizar informações explícitas em textos",a:12}]},
+        {n:2,nome:"Leitura de Textos com Dez Linhas com Apoio de Imagens",p:119,bncc:[{c:"EF02LP05",d:"Ler com autonomia textos de diferentes gêneros",a:2},{c:"EF12LP04",d:"Localizar informações explícitas em textos",a:12},{c:"EF12LP05",d:"Inferir sentido de palavras desconhecidas",a:12}]},
+        {n:3,nome:"Leitura de Textos com Seis Linhas sem Apoio de Imagens",p:128,bncc:[{c:"EF02LP04",d:"Decodificar palavras e textos escritos",a:2},{c:"EF02LP05",d:"Ler com autonomia textos de diferentes gêneros",a:2},{c:"EF12LP04",d:"Localizar informações explícitas em textos",a:12}]},
+        {n:4,nome:"Leitura de Textos com Dez Linhas sem Apoio de Imagens",p:135,bncc:[{c:"EF02LP05",d:"Ler com autonomia textos de diferentes gêneros",a:2},{c:"EF12LP04",d:"Localizar informações explícitas em textos",a:12},{c:"EF12LP05",d:"Inferir sentido de palavras desconhecidas pelo contexto",a:12}]}
+      ],
+      4: [
+        {n:1,nome:"Organizar Partes de Textos em Sequência Lógico-Temporal",p:144,bncc:[{c:"EF02LP08",d:"Identificar elementos que estruturam o texto narrativo",a:2},{c:"EF12LP06",d:"Identificar elementos estruturais dos textos",a:12}]},
+        {n:2,nome:"Ditado e Reescrita de Textos Ouvidos e Lidos",p:154,bncc:[{c:"EF01LP09",d:"Escrever espontaneamente ou por ditado",a:1},{c:"EF02LP06",d:"Reescrever textos conhecidos de memória",a:2},{c:"EF12LP08",d:"Utilizar convenções ortográficas",a:12}]},
+        {n:3,nome:"Completar Histórias com Autonomia – Textos Curtos",p:164,bncc:[{c:"EF02LP07",d:"Produzir textos de autoria",a:2},{c:"EF12LP06",d:"Produzir textos escritos sobre temas familiares",a:12},{c:"EF12LP09",d:"Empregar regras de concordância verbal e nominal",a:12}]},
+        {n:4,nome:"Criar Histórias com Autonomia – Textos Curtos",p:176,bncc:[{c:"EF02LP07",d:"Produzir textos de autoria",a:2},{c:"EF12LP06",d:"Produzir textos escritos",a:12},{c:"EF35LP04",d:"Produzir textos de diferentes gêneros com autonomia",a:35}]}
+      ]
+    },
+    "Consolidação": {
+      1: [
+        {n:1,nome:"Sons da Língua Portuguesa – Revisão e Ampliação",bncc:[{c:"EF01LP05",d:"Reconhecer partes sonoras iguais em palavras",a:1},{c:"EF01LP06",d:"Segmentar oralmente palavras em sílabas",a:1}]},
+        {n:2,nome:"Histórias Faladas e Escutadas",bncc:[{c:"EF12LP01",d:"Demonstrar escuta ativa",a:12},{c:"EF12LP02",d:"Relatar experiências com sequência temporal",a:12}]}
+      ],
+      2: [
+        {n:1,nome:"Criação de Palavras a Partir de Sílabas",bncc:[{c:"EF02LP03",d:"Construir novas palavras por substituição de sílabas",a:2},{c:"EF12LP05",d:"Utilizar rimas, aliterações e jogos fonêmicos",a:12}]},
+        {n:2,nome:"Discriminação Auditiva de Sons Próximos",bncc:[{c:"EF01LP05",d:"Reconhecer partes sonoras em palavras",a:1},{c:"EF01LP06",d:"Segmentar oralmente palavras em sílabas",a:1}]},
+        {n:3,nome:"Novos Sons e Famílias Silábicas",bncc:[{c:"EF02LP02",d:"Reconhecer relação fonema/grafema",a:2},{c:"EF02LP03",d:"Ler e escrever sílabas simples, complexas e/ou com dígrafos",a:2}]},
+        {n:4,nome:"Tipos de Sílabas e Estruturas Silábicas",bncc:[{c:"EF02LP03",d:"Ler e escrever sílabas simples, complexas e/ou com dígrafos",a:2},{c:"EF12LP08",d:"Utilizar convenções ortográficas",a:12}]}
+      ],
+      3: [
+        {n:1,nome:"Uso Adequado da Pontuação",bncc:[{c:"EF12LP07",d:"Utilizar sinais de pontuação",a:12},{c:"EF35LP07",d:"Utilizar sinais de pontuação e outros sinais gráficos",a:35}]},
+        {n:2,nome:"Compreensão de Elementos da Narrativa",bncc:[{c:"EF02LP08",d:"Identificar elementos que estruturam o texto narrativo",a:2},{c:"EF35LP01",d:"Compreender textos de diferentes gêneros",a:35}]},
+        {n:3,nome:"Localização de Informações Explícitas no Texto",bncc:[{c:"EF12LP04",d:"Localizar informações explícitas em textos",a:12},{c:"EF35LP01",d:"Compreender textos lidos",a:35}]},
+        {n:4,nome:"Interpretação de Elementos Visuais e Textuais",bncc:[{c:"EF12LP04",d:"Localizar informações explícitas",a:12},{c:"EF12LP05",d:"Inferir sentido de palavras desconhecidas",a:12},{c:"EF35LP02",d:"Inferir e interpretar informações implícitas",a:35}]},
+        {n:5,nome:"Identificação da Ideia Central do Texto",bncc:[{c:"EF35LP01",d:"Identificar o tema de textos lidos",a:35},{c:"EF35LP02",d:"Inferir informações implícitas nos textos",a:35}]},
+        {n:6,nome:"Concordância Verbal e Nominal",bncc:[{c:"EF12LP09",d:"Empregar regras de concordância verbal e nominal",a:12},{c:"EF35LP06",d:"Utilizar a norma culta da língua portuguesa",a:35}]},
+        {n:7,nome:"Coesão e Conectivos",bncc:[{c:"EF35LP05",d:"Utilizar recursos coesivos para articulação de ideias",a:35},{c:"EF35LP06",d:"Utilizar a norma culta na produção de textos",a:35}]},
+        {n:8,nome:"Leitura Interpretativa e Inferência",bncc:[{c:"EF12LP05",d:"Inferir sentido de palavras desconhecidas",a:12},{c:"EF35LP02",d:"Inferir informações implícitas nos textos",a:35}]}
+      ],
+      4: [
+        {n:1,nome:"Concordância na Produção Escrita",bncc:[{c:"EF12LP09",d:"Empregar regras de concordância",a:12},{c:"EF35LP04",d:"Produzir textos de diferentes gêneros",a:35}]},
+        {n:2,nome:"Pontuação em Produção de Texto",bncc:[{c:"EF12LP07",d:"Utilizar sinais de pontuação",a:12},{c:"EF35LP04",d:"Produzir textos de diferentes gêneros",a:35}]},
+        {n:3,nome:"Interpretação de Instruções e Orientações Escritas",bncc:[{c:"EF12LP04",d:"Localizar informações explícitas",a:12},{c:"EF35LP01",d:"Compreender textos de diferentes gêneros",a:35}]},
+        {n:4,nome:"Leitura e Compreensão de Textos do Cotidiano",bncc:[{c:"EF35LP01",d:"Compreender textos lidos",a:35},{c:"EF35LP02",d:"Inferir informações implícitas",a:35}]},
+        {n:5,nome:"Identificação de Fatos e Opiniões em Textos",bncc:[{c:"EF35LP02",d:"Inferir informações implícitas",a:35},{c:"EF67LP02",d:"Analisar e comparar pontos de vista nos textos",a:67}]},
+        {n:6,nome:"Criação de Narrativas com Autonomia",bncc:[{c:"EF35LP04",d:"Produzir textos de diferentes gêneros com autonomia",a:35},{c:"EF67LP03",d:"Produzir textos considerando a situação comunicativa",a:67}]}
+      ]
+    }
+  },
+  MT: {
+    "Aquisição": {
+      1: [
+        {n:1,nome:"Começar do Zero: Aprendendo a Reconhecer os Números",p:14,bncc:[{c:"EF01MA01",d:"Utilizar números naturais para contar, registrar, comparar e ordenar",a:1},{c:"EF01MA02",d:"Reconhecer que algarismos ocupam posições diferentes",a:1}]},
+        {n:2,nome:"Pouco ou Muito? Comparando Quantidades no Mundo Real",p:24,bncc:[{c:"EF01MA01",d:"Utilizar números naturais para comparar quantidades",a:1},{c:"EF01MA03",d:"Comparar e ordenar números naturais até 100",a:1}]},
+        {n:3,nome:"Números com Sentido: Relacionando Quantidades e Símbolos",p:34,bncc:[{c:"EF01MA02",d:"Registrar números naturais por meio de algarismos",a:1},{c:"EF01MA05",d:"Compor e decompor números naturais",a:1}]},
+        {n:4,nome:"Ordem é Tudo: Reconstruindo a Sequência dos Números",p:44,bncc:[{c:"EF01MA03",d:"Comparar e ordenar números naturais",a:1},{c:"EF01MA18",d:"Construir sequências e padrões",a:1}]},
+        {n:5,nome:"Contar em Grupo: Organizando para Entender Melhor",p:54,bncc:[{c:"EF01MA01",d:"Utilizar números para contar quantidades",a:1},{c:"EF01MA05",d:"Compor e decompor números naturais",a:1}]},
+        {n:6,nome:"A Trilha dos Números: Organizando a Sequência para Avançar",p:64,bncc:[{c:"EF01MA03",d:"Comparar e ordenar números naturais",a:1},{c:"EF01MA18",d:"Construir sequências e padrões",a:1}]}
+      ],
+      2: [
+        {n:1,nome:"Construção em Risco: Somando para Sobreviver",p:76,bncc:[{c:"EF01MA04",d:"Resolver problemas de adição",a:1},{c:"EF01MA06",d:"Construir fatos básicos da adição",a:1}]},
+        {n:2,nome:"Montagem Inteligente: Agrupando para Construir Melhor",p:86,bncc:[{c:"EF01MA05",d:"Compor e decompor números",a:1},{c:"EF01MA06",d:"Construir fatos básicos da adição",a:1}]},
+        {n:3,nome:"Peças Perdidas: Quanto Ainda Falta?",p:96,bncc:[{c:"EF01MA07",d:"Construir fatos básicos da subtração",a:1},{c:"EF01MA08",d:"Resolver problemas com subtração",a:1}]},
+        {n:4,nome:"Combinar para Fortalecer: Reforçando a Base do Abrigo",p:107,bncc:[{c:"EF01MA04",d:"Resolver problemas de adição",a:1},{c:"EF01MA06",d:"Construir fatos básicos da adição",a:1}]},
+        {n:5,nome:"Remover com Cuidado: Subtraindo sem Causar Danos",p:117,bncc:[{c:"EF01MA07",d:"Construir fatos básicos da subtração",a:1},{c:"EF01MA08",d:"Resolver problemas com subtração",a:1}]},
+        {n:6,nome:"Sobrevivência Calculada: Temos o Necessário?",p:127,bncc:[{c:"EF01MA04",d:"Resolver problemas com adição e subtração",a:1},{c:"EF01MA08",d:"Resolver e elaborar problemas com subtração",a:1}]}
+      ],
+      3: [
+        {n:1,nome:"O Mapa Perdido: Decifrando Formas Misteriosas",p:136,bncc:[{c:"EF01MA09",d:"Reconhecer e nomear figuras geométricas",a:1},{c:"EF01MA11",d:"Identificar e nomear sólidos geométricos",a:1}]},
+        {n:2,nome:"As Chaves da Forma: Sólidos que Abrem Caminhos",p:146,bncc:[{c:"EF01MA11",d:"Identificar e nomear sólidos geométricos",a:1},{c:"EF01MA12",d:"Descrever localização de objetos no espaço",a:1}]},
+        {n:3,nome:"Orientação Subterrânea: Lendo Sinais para Não se Perder",p:156,bncc:[{c:"EF01MA10",d:"Descrever localização de pessoas e objetos no espaço",a:1},{c:"EF01MA12",d:"Descrever localização segundo ponto de referência",a:1}]},
+        {n:4,nome:"Movimentos Calculados: O Caminho Exato até a Porta Secreta",p:166,bncc:[{c:"EF01MA10",d:"Descrever localização usando referências",a:1},{c:"EF01MA12",d:"Compreender deslocamentos e posições no espaço",a:1}]}
+      ],
+      4: [
+        {n:1,nome:"Estação de Sobrevivência: Medindo para Montar e Manter",p:178,bncc:[{c:"EF01MA13",d:"Estabelecer estimativas e comparações de comprimentos",a:1},{c:"EF01MA14",d:"Resolver problemas envolvendo medidas de comprimento",a:1}]},
+        {n:2,nome:"Tempo e Valor: Aprendendo do Passado para Prever o Futuro",p:187,bncc:[{c:"EF01MA15",d:"Resolver problemas envolvendo noções de tempo",a:1},{c:"EF01MA16",d:"Ler e registrar informações em tabelas simples",a:1}]},
+        {n:3,nome:"Sem Medida, Sem Controle: Por que Padronizar Importa?",p:197,bncc:[{c:"EF01MA13",d:"Estabelecer estimativas e comparações de comprimentos",a:1},{c:"EF02MA09",d:"Medir comprimentos utilizando unidades padronizadas",a:2}]},
+        {n:4,nome:"Leitura do Clima: Gráficos que Revelam o Futuro",p:207,bncc:[{c:"EF01MA17",d:"Ler e interpretar gráficos de colunas simples",a:1},{c:"EF02MA10",d:"Ler e registrar dados em tabelas e gráficos",a:2}]}
+      ]
+    },
+    "Consolidação": {
+      1: [
+        {n:1,nome:"Códigos Esquecidos: Lendo Números para Decifrar Identidades",p:14,bncc:[{c:"EF02MA01",d:"Comparar e ordenar números naturais até 1000",a:2},{c:"EF03MA01",d:"Resolver e elaborar problemas com números naturais",a:3}]},
+        {n:2,nome:"Valor Oculto: Entendendo a Posição dos Números",p:24,bncc:[{c:"EF02MA02",d:"Compor e decompor números naturais de até três ordens",a:2},{c:"EF03MA01",d:"Reconhecer características do sistema de numeração decimal",a:3}]},
+        {n:3,nome:"Subir ou Recuar: Rastreando o Movimento pelos Números",p:34,bncc:[{c:"EF02MA01",d:"Comparar e ordenar números naturais",a:2},{c:"EF03MA01",d:"Utilizar números naturais para comparar, ordenar e estimar",a:3}]},
+        {n:4,nome:"Ordem de Saída: Comparando Números para Entender o Destino",p:44,bncc:[{c:"EF03MA01",d:"Resolver e elaborar problemas com números naturais",a:3},{c:"EF03MA02",d:"Resolver e elaborar problemas com adição e subtração",a:3}]}
+      ],
+      2: [
+        {n:1,nome:"Códigos Somados: Reconstruindo Dados com Adições",p:56,bncc:[{c:"EF02MA04",d:"Resolver problemas de adição com composição",a:2},{c:"EF03MA03",d:"Resolver problemas de adição com números naturais",a:3}]},
+        {n:2,nome:"Informação Perdida: Subtraindo para Completar os Registros",p:66,bncc:[{c:"EF02MA04",d:"Resolver problemas de subtração com decomposição",a:2},{c:"EF03MA04",d:"Resolver problemas de subtração com números naturais",a:3}]},
+        {n:3,nome:"Multiplicações Críticas: Energia e Movimento em Números",p:76,bncc:[{c:"EF02MA05",d:"Resolver problemas de multiplicação como adição repetida",a:2},{c:"EF03MA05",d:"Construir fatos básicos da multiplicação",a:3}]},
+        {n:4,nome:"Produção em Massa: Cálculos para Sustentar a Humanidade",p:85,bncc:[{c:"EF03MA05",d:"Construir fatos básicos da multiplicação e divisão",a:3},{c:"EF04MA03",d:"Construir fatos básicos da multiplicação",a:4}]},
+        {n:5,nome:"Dividindo para Sobreviver: Partilhas em Tempos de Escassez",p:95,bncc:[{c:"EF02MA06",d:"Resolver problemas de divisão como partilha",a:2},{c:"EF03MA06",d:"Resolver e elaborar problemas de divisão",a:3}]},
+        {n:6,nome:"Divisão como Medida e Agrupamento",bncc:[{c:"EF03MA06",d:"Resolver e elaborar problemas de divisão",a:3},{c:"EF04MA04",d:"Resolver e elaborar problemas de divisão",a:4}]},
+        {n:7,nome:"Frações e Porcentagem",bncc:[{c:"EF03MA09",d:"Identificar frações como representação de partes de um todo",a:3},{c:"EF05MA05",d:"Resolver e elaborar problemas com frações",a:5},{c:"EF06MA05",d:"Resolver e elaborar problemas com porcentagem",a:6}]},
+        {n:8,nome:"Equações e Incógnitas",bncc:[{c:"EF06MA16",d:"Resolver e elaborar problemas que envolvam equações",a:6},{c:"EF07MA14",d:"Resolver problemas com equações do 1º grau",a:7}]}
+      ],
+      3: [
+        {n:1,nome:"Geometria Plana e Espacial",bncc:[{c:"EF01MA09",d:"Reconhecer e nomear figuras geométricas",a:1},{c:"EF03MA14",d:"Identificar e descrever características de figuras geométricas",a:3}]},
+        {n:2,nome:"Simetria e Transformações Geométricas",bncc:[{c:"EF03MA15",d:"Identificar eixos de simetria de figuras",a:3},{c:"EF05MA17",d:"Reconhecer figuras simétricas em situações-problema",a:5}]},
+        {n:3,nome:"Mapas, Coordenadas e Localização Espacial",bncc:[{c:"EF01MA10",d:"Descrever localização de pessoas e objetos no espaço",a:1},{c:"EF05MA19",d:"Localizar pontos no plano cartesiano",a:5}]}
+      ],
+      4: [
+        {n:1,nome:"Medidas e Unidades de Medida",bncc:[{c:"EF02MA09",d:"Medir comprimentos utilizando unidades padronizadas",a:2},{c:"EF04MA12",d:"Resolver problemas envolvendo medidas",a:4}]},
+        {n:2,nome:"Leitura e Construção de Gráficos",bncc:[{c:"EF03MA20",d:"Ler e construir gráficos de colunas simples",a:3},{c:"EF05MA24",d:"Resolver problemas envolvendo gráficos",a:5}]},
+        {n:3,nome:"Tabelas e Organização de Dados",bncc:[{c:"EF03MA20",d:"Ler e construir tabelas simples",a:3},{c:"EF04MA20",d:"Ler e interpretar dados em tabelas e gráficos",a:4}]}
+      ]
+    }
+  }
+};
 
-Server is busy. Wait a minute or two and try again.
+/* ═══════ FUNÇÕES AUXILIARES ═══════ */
+
+function getCenas(disc, vol, mod) {
+    try { return MH[disc][vol][parseInt(mod)] || []; }
+    catch(e) { return []; }
+}
+
+function findCena(disc, vol, mod, num) {
+    var arr = getCenas(disc, vol, mod);
+    for (var i = 0; i < arr.length; i++) {
+        if (arr[i].n === parseInt(num)) return arr[i];
+    }
+    return null;
+}
+
+function getOrdemLinear(disc) {
+    var o = [];
+    ["Aquisição","Consolidação"].forEach(function(vol) {
+        if (!MH[disc] || !MH[disc][vol]) return;
+        var mks = [];
+        for (var mk in MH[disc][vol]) mks.push(parseInt(mk));
+        mks.sort(function(a,b){ return a-b; });
+        mks.forEach(function(mod) {
+            MH[disc][vol][mod].forEach(function(c) {
+                o.push({volume:vol,modulo:mod,cena:c.n,nome:c.nome,pag:c.p||null,bncc:c.bncc||[]});
+            });
+        });
+    });
+    return o;
+}
+
+function buscarIndice(o, vol, mod, cena) {
+    for (var i = 0; i < o.length; i++) {
+        if (o[i].volume === vol && o[i].modulo === parseInt(mod) && o[i].cena === parseInt(cena)) return i;
+    }
+    return -1;
+}
+
+function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+function badgeHTML(n) {
+    var cls = n === "Verde" ? "badge-v" : n === "Amarelo" ? "badge-a" : "badge-r";
+    return '<span class="badge ' + cls + '">' + esc(n) + '</span>';
+}
+
+function bnccHTML(arr) {
+    if (!arr || !arr.length) return "";
+    var out = '<ul class="bncc-list">';
+    arr.forEach(function(b) {
+        out += '<li><span class="bc">' + esc(b.c) + '</span><span class="bd"> — ' + esc(b.d) + ' (Ano ' + b.a + ')</span></li>';
+    });
+    return out + '</ul>';
+}
+
+/* ═══════ DROPDOWNS ═══════ */
+
+function atualizarCenas(prefix) {
+    var disc = document.getElementById("disciplina").value;
+    var vol = document.getElementById("vol_"+prefix).value;
+    var mod = document.getElementById("mod_"+prefix).value;
+    var cenas = getCenas(disc, vol, mod);
+    var sel = document.getElementById("cena_"+prefix);
+    var antigo = sel.value;
+    sel.innerHTML = "";
+    cenas.forEach(function(c) {
+        var opt = document.createElement("option");
+        opt.value = c.n;
+        opt.textContent = "C"+c.n+" — "+c.nome;
+        sel.appendChild(opt);
+    });
+    var found = false;
+    for (var j=0;j<cenas.length;j++) { if (String(cenas[j].n)===String(antigo)) { found=true; break; } }
+    if (found) sel.value = antigo;
+    mostrarInfoCena(prefix);
+}
+
+function mostrarInfoCena(prefix) {
+    var disc = document.getElementById("disciplina").value;
+    var vol = document.getElementById("vol_"+prefix).value;
+    var mod = document.getElementById("mod_"+prefix).value;
+    var cena = document.getElementById("cena_"+prefix).value;
+    var c = findCena(disc, vol, mod, cena);
+    var el = document.getElementById("cena_info_"+prefix);
+    if (!el) return;
+    if (!c) { el.textContent = ""; return; }
+    var t = "";
+    if (c.p) t += "p."+c.p+" ";
+    if (c.bncc && c.bncc.length) {
+        var cods = [];
+        c.bncc.forEach(function(b){ cods.push(b.c); });
+        t += "BNCC: " + cods.join(", ");
+    }
+    el.textContent = t;
+}
+
+/* ═══════ EVENTS ═══════ */
+
+function setupEvents() {
+    document.getElementById("disciplina").addEventListener("change", function(){ atualizarCenas("ini"); atualizarCenas("atual"); });
+    document.getElementById("vol_ini").addEventListener("change", function(){ atualizarCenas("ini"); });
+    document.getElementById("mod_ini").addEventListener("change", function(){ atualizarCenas("ini"); });
+    document.getElementById("vol_atual").addEventListener("change", function(){ atualizarCenas("atual"); });
+    document.getElementById("mod_atual").addEventListener("change", function(){ atualizarCenas("atual"); });
+    document.getElementById("cena_ini").addEventListener("change", function(){ mostrarInfoCena("ini"); });
+    document.getElementById("cena_atual").addEventListener("change", function(){ mostrarInfoCena("atual"); });
+}
+
+/* ═══════ CRUD ═══════ */
+
+function getDB() { try { return JSON.parse(localStorage.getItem("sondagemMH")||"[]"); } catch(e){ return []; } }
+function setDB(l) { localStorage.setItem("sondagemMH", JSON.stringify(l)); }
+
+function coletar() {
+    return {
+        id: Date.now(),
+        nome: document.getElementById("nome").value.trim(),
+        turma: document.getElementById("turma").value.trim(),
+        data: document.getElementById("data").value,
+        disciplina: document.getElementById("disciplina").value,
+        vol_ini: document.getElementById("vol_ini").value,
+        mod_ini: document.getElementById("mod_ini").value,
+        cena_ini: document.getElementById("cena_ini").value,
+        nivel_ini: document.getElementById("nivel_ini").value,
+        vol_atual: document.getElementById("vol_atual").value,
+        mod_atual: document.getElementById("mod_atual").value,
+        cena_atual: document.getElementById("cena_atual").value,
+        nivel_atual: document.getElementById("nivel_atual").value,
+        obs: document.getElementById("obs").value.trim()
+    };
+}
+
+function salvarEstudante() {
+    var d = coletar();
+    if (!d.nome) { alert("Preencha o nome do estudante."); return; }
+    var lista = getDB();
+    var idx = -1;
+    for (var i=0;i<lista.length;i++) {
+        if (lista[i].nome.toLowerCase()===d.nome.toLowerCase() && lista[i].turma===d.turma) { idx=i; break; }
+    }
+    if (idx!==-1) {
+        if (!confirm("Estudante \""+d.nome+"\" já existe. Atualizar?")) return;
+        d.id = lista[idx].id; lista[idx] = d;
+    } else { lista.push(d); }
+    setDB(lista); alert("Salvo com sucesso!"); listarEstudantes();
+}
+
+function listarEstudantes() {
+    var lista = getDB();
+    var div = document.getElementById("listaEstudantes");
+    if (lista.length===0) { div.innerHTML = '<div class="vazio-msg">Nenhum estudante salvo.<small>Salve um estudante para vê-lo aqui.</small></div>'; return; }
+    var html = "";
+    lista.forEach(function(e,i) {
+        var disc = e.disciplina==="LP"?"LP":"MT";
+        var borderC = e.nivel_atual==="Verde"?"#4ade80":e.nivel_atual==="Amarelo"?"#facc15":"#f87171";
+        html += '<div class="aluno-item" style="border-left-color:'+borderC+'">';
+        html += '<div><div class="aluno-nome">'+esc(e.nome)+'</div>';
+        html += '<div class="aluno-info">('+esc(e.turma||"—")+") · "+disc+" · "+esc(e.vol_atual)+" M"+e.mod_atual+" C"+e.cena_atual+" "+badgeHTML(e.nivel_atual)+'</div></div>';
+        html += '<div class="aluno-actions">';
+        html += '<button class="btn btn-ghost btn-sm" data-acao="abrir" data-idx="'+i+'">Abrir</button> ';
+        html += '<button class="btn btn-danger btn-sm" data-acao="remover" data-idx="'+i+'">✕</button>';
+        html += '</div></div>';
+    });
+    div.innerHTML = html;
+    div.onclick = function(ev) {
+        var btn = ev.target;
+        if (!btn.dataset.acao) return;
+        var idx = parseInt(btn.dataset.idx);
+        if (btn.dataset.acao==="abrir") carregarEstudante(idx);
+        if (btn.dataset.acao==="remover") removerEstudante(idx);
+    };
+}
+
+function carregarEstudante(idx) {
+    var e = getDB()[idx]; if (!e) return;
+    document.getElementById("nome").value = e.nome||"";
+    document.getElementById("turma").value = e.turma||"";
+    document.getElementById("data").value = e.data||"";
+    document.getElementById("disciplina").value = e.disciplina||"LP";
+    document.getElementById("vol_ini").value = e.vol_ini;
+    document.getElementById("mod_ini").value = e.mod_ini;
+    document.getElementById("nivel_ini").value = e.nivel_ini;
+    document.getElementById("vol_atual").value = e.vol_atual;
+    document.getElementById("mod_atual").value = e.mod_atual;
+    document.getElementById("nivel_atual").value = e.nivel_atual;
+    document.getElementById("obs").value = e.obs||"";
+    atualizarCenas("ini"); atualizarCenas("atual");
+    document.getElementById("cena_ini").value = e.cena_ini;
+    document.getElementById("cena_atual").value = e.cena_atual;
+    mostrarInfoCena("ini"); mostrarInfoCena("atual");
+    gerarRelatorio();
+}
+
+function removerEstudante(idx) {
+    if (!confirm("Remover este estudante?")) return;
+    var lista = getDB(); lista.splice(idx,1); setDB(lista); listarEstudantes();
+}
+
+function limparForm() {
+    document.getElementById("nome").value = "";
+    document.getElementById("turma").value = "";
+    document.getElementById("obs").value = "";
+    document.getElementById("relatorioWrap").classList.add("hidden");
+}
+
+function limparTodos() {
+    if (!confirm("Apagar TODOS os estudantes?")) return;
+    setDB([]); listarEstudantes(); document.getElementById("jsonArea").value = "";
+}
+
+function exportarJSON() {
+    var l = getDB();
+    if (!l.length) { alert("Nenhum dado."); return; }
+    document.getElementById("jsonArea").value = JSON.stringify(l,null,2);
+    alert("Exportado!");
+}
+
+function importarJSON() {
+    var t = document.getElementById("jsonArea").value.trim();
+    if (!t) { alert("Cole o JSON primeiro."); return; }
+    try { var d=JSON.parse(t); if(!Array.isArray(d)) throw new Error(); setDB(d); listarEstudantes(); alert("Importado! "+d.length+" registro(s)."); }
+    catch(e) { alert("Erro: formato inválido."); }
+}
+
+/* ═══════ RELATÓRIO ═══════ */
+
+function gerarRelatorio() {
+    var d = coletar();
+    if (!d.nome) { alert("Preencha o nome do estudante."); return; }
+
+    var disc = d.disciplina;
+    var discNome = disc==="LP"?"Língua Portuguesa":"Matemática";
+    var ordem = getOrdemLinear(disc);
+    var total = ordem.length;
+
+    var idxIni = buscarIndice(ordem, d.vol_ini, d.mod_ini, d.cena_ini);
+    var idxAtual = buscarIndice(ordem, d.vol_atual, d.mod_atual, d.cena_atual);
+
+    if (idxIni===-1) { alert("Erro: posição inicial não encontrada."); return; }
+    if (idxAtual===-1) { alert("Erro: posição atual não encontrada."); return; }
+
+    var regressao = idxAtual < idxIni;
+    var avanco = idxAtual - idxIni;
+    var pctAtual = Math.round(((idxAtual+1)/total)*100);
+
+    var cIni = findCena(disc, d.vol_ini, d.mod_ini, d.cena_ini);
+    var cAtual = findCena(disc, d.vol_atual, d.mod_atual, d.cena_atual);
+    var nomeIni = cIni?cIni.nome:"—";
+    var nomeAtual = cAtual?cAtual.nome:"—";
+
+    var consol=[], aprend=[], naoAdq=[];
+    var todosBncc={};
+
+    ordem.forEach(function(c,i) {
+        var label = c.volume+" M"+c.modulo+" · C"+c.cena+": "+c.nome;
+        if (c.pag) label += " (p."+c.pag+")";
+        var item = {label:label,volume:c.volume,modulo:c.modulo,bncc:c.bncc};
+        c.bncc.forEach(function(b){ todosBncc[b.c]=b; });
+        if (i<idxAtual) consol.push(item);
+        else if (i===idxAtual) {
+            if (d.nivel_atual==="Verde") consol.push(item);
+            else if (d.nivel_atual==="Amarelo") aprend.push(item);
+            else naoAdq.push(item);
+        } else naoAdq.push(item);
+    });
+
+    function renderGrupo(lista, css, msg) {
+        if (!lista.length) return '<p class="vazio-msg">'+msg+'</p>';
+        var grupos = {};
+        lista.forEach(function(it) { if(!grupos[it.volume])grupos[it.volume]=[]; grupos[it.volume].push(it); });
+        var out = "";
+        for (var v in grupos) {
+            var arr = grupos[v];
+            out += '<div class="vol-grupo"><h4>📘 '+esc(v)+" ("+arr.length+" cena"+(arr.length>1?"s":"") +')</h4><ul class="'+css+'">';
+            arr.forEach(function(it){ out += '<li>'+esc(it.label)+'</li>'+bnccHTML(it.bncc); });
+            out += '</ul></div>';
+        }
+        return out;
+    }
+
+    var h = '';
+
+    h += '<div class="dados-chip">';
+    h += '<span><strong>Nome:</strong> '+esc(d.nome)+'</span>';
+    h += '<span><strong>Turma:</strong> '+esc(d.turma||"Não informada")+'</span>';
+    h += '<span><strong>Data:</strong> '+(d.data?d.data.split("-").reverse().join("/"):"Não informada")+'</span>';
+    h += '<span><strong>Disciplina:</strong> '+esc(discNome)+'</span>';
+    h += '</div>';
+
+    if (regressao) h += '<div class="alert-box alert-red">⚠️ Posição atual ANTES da inicial. Verifique os dados.</div>';
+
+    h += '<div class="pos-box">';
+    h += '<p><strong>Posição Inicial:</strong> '+esc(d.vol_ini)+' – Módulo '+d.mod_ini+' – Cena '+d.cena_ini+': '+esc(nomeIni)+' '+badgeHTML(d.nivel_ini)+'</p>';
+    h += '<p style="margin-top:6px"><strong>Posição Atual:</strong> '+esc(d.vol_atual)+' – Módulo '+d.mod_atual+' – Cena '+d.cena_atual+': '+esc(nomeAtual)+' '+badgeHTML(d.nivel_atual)+'</p>';
+    h += '<div class="progress-wrap"><div class="progress-label">Progresso: '+(idxAtual+1)+' de '+total+' cenas</div>';
+    var cor = pctAtual>=75?"#4ade80":pctAtual>=40?"#facc15":"#f87171";
+    h += '<div class="progress-bar"><div class="progress-fill" style="width:'+pctAtual+'%;background:'+cor+';">'+pctAtual+'%</div></div></div>';
+
+    if (!regressao && avanco>0) h += '<p style="margin-top:6px;font-size:0.75rem;color:#4ade80">✅ Avançou <strong>'+avanco+' cena'+(avanco>1?"s":"")+'</strong>.</p>';
+    else if (avanco===0) h += '<p style="margin-top:6px;font-size:0.75rem;color:#facc15">⏸️ Permaneceu na mesma posição.</p>';
+    h += '</div>';
+
+    if (cAtual && cAtual.bncc && cAtual.bncc.length) {
+        h += '<div class="bncc-resumo"><h4>📌 Habilidades BNCC da Cena Atual</h4>';
+        cAtual.bncc.forEach(function(b){ h += '<span class="bncc-stat"><strong>'+esc(b.c)+'</strong> — '+esc(b.d)+'</span>'; });
+        h += '</div>';
+    }
+
+    h += '<div class="hab-section"><h3>✅ Consolidadas — '+consol.length+' cena'+(consol.length!==1?"s":"")+'</h3>'+renderGrupo(consol,"hab-consolidado","Nenhuma consolidada.")+'</div>';
+    h += '<div class="hab-section"><h3>🟡 Em Aprendizagem — '+aprend.length+' cena'+(aprend.length!==1?"s":"")+'</h3>'+renderGrupo(aprend,"hab-aprendizagem","Nenhuma em aprendizagem.")+'</div>';
+    h += '<div class="hab-section"><h3>🔴 Não Adquiridas — '+naoAdq.length+' cena'+(naoAdq.length!==1?"s":"")+'</h3>'+renderGrupo(naoAdq,"hab-nao","Todas consolidadas!")+'</div>';
+
+    if (d.obs) h += '<div class="obs-box"><h4>📝 Observações</h4><p>'+esc(d.obs)+'</p></div>';
+
+    h += '<div class="interp-box"><div class="titulo">📊 Interpretação Pedagógica</div>';
+    if (regressao) h += '<p>Regressão no percurso. Pode indicar necessidade de retomar fundamentos.</p>';
+    else if (d.nivel_atual==="Verde") h += '<p><strong>Consolidou</strong> "'+esc(nomeAtual)+'". <strong>Apto a avançar</strong>.</p>';
+    else if (d.nivel_atual==="Amarelo") h += '<p>Em <strong>desenvolvimento</strong> em "'+esc(nomeAtual)+'". Ampliar práticas antes de avançar.</p>';
+    else h += '<p><strong>Dificuldades significativas</strong> em "'+esc(nomeAtual)+'". <strong>Intervenção intensiva</strong> recomendada.</p>';
+
+    var restPV = {};
+    naoAdq.forEach(function(it){ restPV[it.volume]=(restPV[it.volume]||0)+1; });
+    var partes = [];
+    for (var rk in restPV) partes.push(restPV[rk]+" em "+rk);
+    if (naoAdq.length) h += '<p style="margin-top:6px;font-size:0.75rem;color:#94a3b8">Restam <strong>'+naoAdq.length+' cena'+(naoAdq.length>1?"s":"")+'</strong> ('+partes.join("; ")+').</p>';
+
+    var tbncc=0; for(var tb in todosBncc)tbncc++;
+    h += '<p style="margin-top:6px;font-size:0.75rem">Percurso completo ('+discNome+'): <strong>'+tbncc+' habilidades BNCC</strong>.</p>';
+    h += '<p class="nota">Regra: M1 → M2 → M3 → M4 e sequência das Cenas.</p></div>';
+
+    var agora = new Date();
+    document.getElementById("printDate").textContent = agora.toLocaleDateString("pt-BR")+" às "+agora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    document.getElementById("relatorioConteudo").innerHTML = h;
+    document.getElementById("relatorioWrap").classList.remove("hidden");
+    setTimeout(function(){ document.getElementById("relatorioWrap").scrollIntoView({behavior:"smooth",block:"start"}); },100);
+}
+
+/* ═══════ INIT ═══════ */
+(function(){
+    document.getElementById("data").value = new Date().toISOString().split("T")[0];
+    setupEvents();
+    atualizarCenas("ini");
+    atualizarCenas("atual");
+    listarEstudantes();
+})();
+</script>
+</body>
+</html>
