@@ -363,7 +363,7 @@
                 <div class="nivel-legenda">
                     <div class="nl-v">🟢 Verde: Consolidou</div>
                     <div class="nl-a">🟡 Amarelo: Em progresso</div>
-                    <div class="nl-r">🔴 Vermelho: Não adquirido</div>
+                    <div class="nl-r">🔴 Vermelho: Defasagem </div>
                 </div>
             </div>
 
@@ -867,7 +867,7 @@ function gerarRelatorio() {
 
     h += '<div class="hab-section"><h3>✅ Consolidadas — '+consol.length+' cena'+(consol.length!==1?"s":"")+'</h3>'+renderGrupo(consol,"hab-consolidado","Nenhuma consolidada.")+'</div>';
     h += '<div class="hab-section"><h3>🟡 Em Aprendizagem — '+aprend.length+' cena'+(aprend.length!==1?"s":"")+'</h3>'+renderGrupo(aprend,"hab-aprendizagem","Nenhuma em aprendizagem.")+'</div>';
-    h += '<div class="hab-section"><h3>🔴 Não Adquiridas — '+naoAdq.length+' cena'+(naoAdq.length!==1?"s":"")+'</h3>'+renderGrupo(naoAdq,"hab-nao","Todas consolidadas!")+'</div>';
+    h += '<div class="hab-section"><h3>🔴 Defasagem — '+naoAdq.length+' cena'+(naoAdq.length!==1?"s":"")+'</h3>'+renderGrupo(naoAdq,"hab-nao","Todas consolidadas!")+'</div>';
 
     if (d.obs) h += '<div class="obs-box"><h4>📝 Observações</h4><p>'+esc(d.obs)+'</p></div>';
 
